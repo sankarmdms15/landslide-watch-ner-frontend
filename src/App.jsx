@@ -1321,10 +1321,7 @@ function Insights() {
           <div className="check-row"><CheckCircle2/> Report precision, recall, F1 and false alarms</div>
           <div className="check-row"><CheckCircle2/> Calibrate probabilities before probability claims</div>
           <div className="check-row"><CheckCircle2/> Document model limitations and data gaps</div>
-          <div className="notice">
-            <AlertTriangle size={17}/>
-            Do not interpret this prototype's risk categories as calibrated probabilities of a landslide event.
-          </div>
+        
         </section>
       </div>
     </>
@@ -1362,10 +1359,7 @@ function Sources() {
           </table>
         </div>
       </section>
-      <div className="notice wide-notice">
-        <Info size={18}/>
-        Never label a dataset “live” unless the connection is active and its latest successful timestamp is available.
-      </div>
+    
     </>
   );
 }
