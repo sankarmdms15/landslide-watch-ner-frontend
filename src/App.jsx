@@ -296,7 +296,7 @@ function Dashboard({state,setState,filteredSites,counts,alerts,onSelect,go}) {
         const results = await Promise.allSettled(
           filteredSites.map(async site => {
             const response = await fetch(
-              `http://127.0.0.1:5000/weather?latitude=${site.lat}&longitude=${site.lng}`
+              `https://landslide-watch-ner-backend.onrender.com/weather?latitude=${site.lat}&longitude=${site.lng}`
             );
 
             if (!response.ok) {
@@ -638,7 +638,7 @@ function Monitoring({selected,setSelected,filteredSites,onSelect}) {
 
       try {
         const response = await fetch(
-          `http://127.0.0.1:5000/weather?latitude=${encodeURIComponent(selected.lat)}&longitude=${encodeURIComponent(selected.lng)}`
+          `https://landslide-watch-ner-backend.onrender.com/weather?latitude=${encodeURIComponent(selected.lat)}&longitude=${encodeURIComponent(selected.lng)}`
         );
         const result = await response.json();
 
@@ -676,7 +676,7 @@ function Monitoring({selected,setSelected,filteredSites,onSelect}) {
       setPredictionLoading(true);
 
       try {
-        const response = await fetch("http://127.0.0.1:5000/predict", {
+        const response = await fetch("https://landslide-watch-ner-backend.onrender.com/predict", {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({
@@ -1018,7 +1018,7 @@ function Rainfall({state,setState}) {
         const results = await Promise.allSettled(
           selectedSites.map(async site => {
             const response = await fetch(
-              `http://127.0.0.1:5000/weather?latitude=${site.lat}&longitude=${site.lng}`
+              `https://landslide-watch-ner-backend.onrender.com/weather?latitude=${site.lat}&longitude=${site.lng}`
             );
 
             if (!response.ok) {
