@@ -296,8 +296,8 @@ function Dashboard({state,setState,filteredSites,counts,alerts,onSelect,go}) {
         const results = await Promise.allSettled(
           filteredSites.map(async site => {
             const response = await fetch(
-              `https://landslide-watch-ner-backend.onrender.com?latitude=${site.lat}&longitude=${site.lng}`
-            );
+  `https://landslide-weather-cache.sankarmdms15.workers.dev/weather?latitude=${site.lat}&longitude=${site.lng}`
+);
 
             if (!response.ok) {
               throw new Error("Weather request failed");
